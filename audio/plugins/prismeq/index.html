@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Sherbert PrismEQ | Sherbert Audio</title>
+	<meta name="description" content="A visual 16-band EQ plugin with a live input and output spectrum analyser and drag-and-drop nodes.">
+	<meta property="og:type" content="product">
+	<meta property="og:title" content="Sherbert PrismEQ">
+	<meta property="og:description" content="A visual 16-band EQ plugin with a live input and output spectrum analyser and drag-and-drop nodes.">
+	<meta property="og:image" content="https://jdsherbert.github.io/assets/images/branding/bat_logo_2_white.png">
+	<link rel="icon" href="/favicon.png">
+	<link rel="stylesheet" href="/shared/css/base.css">
+	<script src="/shared/js/site.js" defer></script>
+</head>
+
+<body data-brand="audio">
+
+	<div data-include="/audio/components/navbar.html"></div>
+
+	<main class="container">
+
+		<p class="breadcrumb"><a href="/audio/">Sherbert Audio</a> / <a href="/audio/plugins/">Plugins</a> / PrismEQ</p>
+
+		<div class="product">
+
+			<article class="prose">
+				<h1>Sherbert PrismEQ</h1>
+				<div class="product-media thumb-tile">PrismEQ</div>
+
+				<p>A visual 16-band EQ with a live spectrum analyser. The input spectrum and the EQ'd output spectrum are drawn behind the EQ curve, so you can see what each band is doing.</p>
+
+				<h2>Using it</h2>
+				<div class="table-wrap"><table>
+					<thead><tr><th>Action</th><th>What it does</th></tr></thead>
+					<tbody>
+						<tr><td><strong>Click</strong> empty space</td><td>Adds a peak band at that frequency and gain</td></tr>
+						<tr><td><strong>Drag</strong> a node</td><td>Moves the band: left/right is frequency, up/down is gain</td></tr>
+						<tr><td><strong>Mouse wheel</strong> on a node</td><td>Changes Q; hold Shift for fine steps</td></tr>
+						<tr><td><strong>Right-click</strong> a node</td><td>Change its type and slope, or delete it</td></tr>
+						<tr><td><strong>Double-click</strong> a node</td><td>Deletes the band</td></tr>
+						<tr><td><strong>Shift-click</strong></td><td>Select several nodes</td></tr>
+					</tbody>
+				</table></div>
+
+				<h2>Band types</h2>
+				<div class="table-wrap"><table>
+					<thead><tr><th>Type</th><th>Controls</th><th>Notes</th></tr></thead>
+					<tbody>
+						<tr><td>Peak</td><td>Frequency, gain (±24 dB), Q (0.1 to 10)</td><td>Bell boost or cut</td></tr>
+						<tr><td>Low / High Shelf</td><td>Frequency, gain, Q</td><td>Boost or cut everything below / above</td></tr>
+						<tr><td>Low / High Cut</td><td>Frequency, slope</td><td>Butterworth, 6 to 96 dB/oct</td></tr>
+						<tr><td>Brickwall</td><td>Frequency</td><td>Very steep low-pass</td></tr>
+					</tbody>
+				</table></div>
+				<p>Moving a node glides smoothly with no clicks, and the nodes follow automation. The analyser's window type and FFT size are adjustable in Settings.</p>
+
+				<h2>Install</h2>
+				<p>Copy the plugin into your plugin folder, then rescan in your DAW. Folder paths, the licence key and macOS/Windows security prompts are covered in <a href="/audio/help/">Licensing &amp; install help</a>.</p>
+			</article>
+
+			<aside class="buy-box" data-buy-box="prismeq" aria-label="Buy"></aside>
+
+		</div>
+
+	</main>
+
+	<div data-include="/shared/components/footer.html"></div>
+
+	<script src="/audio/js/plugins.js"></script>
+	<script src="/audio/js/store.js"></script>
+
+</body>
+
+</html>

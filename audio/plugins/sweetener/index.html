@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Sherbert Sweetener | Sherbert Audio</title>
+	<meta name="description" content="A one-knob mix enhancer plugin: multiband saturation, transparent compression and emphasis that make any mix fuller, warmer and more polished.">
+	<meta property="og:type" content="product">
+	<meta property="og:title" content="Sherbert Sweetener">
+	<meta property="og:description" content="A one-knob mix enhancer plugin: multiband saturation, transparent compression and emphasis that make any mix fuller, warmer and more polished.">
+	<meta property="og:image" content="https://jdsherbert.github.io/audio/images/plugins/sweetener.gif">
+	<link rel="icon" href="/favicon.png">
+	<link rel="stylesheet" href="/shared/css/base.css">
+	<script src="/shared/js/site.js" defer></script>
+</head>
+
+<body data-brand="audio">
+
+	<div data-include="/audio/components/navbar.html"></div>
+
+	<main class="container">
+
+		<p class="breadcrumb"><a href="/audio/">Sherbert Audio</a> / <a href="/audio/plugins/">Plugins</a> / Sweetener</p>
+
+		<div class="product">
+
+			<article class="prose">
+				<h1>Sherbert Sweetener</h1>
+				<div class="product-media"><img src="/audio/images/plugins/sweetener.gif" alt="Sherbert Sweetener in use"></div>
+
+				<p>Sweetener makes any mix sound fuller, warmer and more polished with minimal effort. It combines multiband saturation, transparent compression and frequency-dependent emphasis behind a single macro control.</p>
+				<p><strong>One knob. No menus. Turn it up until it sounds good.</strong> At low settings it adds a gentle warmth and cohesion. Higher up, the signal gets richer, with more defined transients, controlled low end and more high-frequency presence.</p>
+
+				<h2>Controls</h2>
+				<div class="table-wrap"><table>
+					<thead><tr><th>Control</th><th>Range</th><th>What it does</th></tr></thead>
+					<tbody>
+						<tr><td><strong>Amount</strong></td><td>0 to 100 %</td><td>How much sweetening. Drives the saturation, compression and emphasis together. Double-click to return to 0 %.</td></tr>
+						<tr><td><strong>Bypass</strong></td><td>on / off</td><td>Passes the audio through untouched, with a short fade.</td></tr>
+					</tbody>
+				</table></div>
+				<p>The arc around the knob changes colour with how hard Sweetener is working: pink (little signal), green (sweetening) and aquamarine (driven hard).</p>
+
+				<h2>How it works</h2>
+				<ul>
+					<li>Splits the signal into sub, low, mid and high bands, and saturates each one on its own terms.</li>
+					<li>Keeps sub-bass energy intact rather than compressing it away.</li>
+					<li>A pre-emphasis lift goes into a soft-knee compressor, and a partial post-emphasis restores the balance, so you hear enhancement rather than processing.</li>
+				</ul>
+
+				<h2>Good to know</h2>
+				<p>Sweetener is built for whole mixes and stems, not surgical correction. The crossovers are fixed and the per-band behaviour is deliberately opinionated. At extreme settings the high band adds harmonic colour on purpose; that's where the air comes from.</p>
+
+				<h2>Install</h2>
+				<p>Copy the plugin into your plugin folder, then rescan in your DAW. Folder paths, the licence key and macOS/Windows security prompts are covered in <a href="/audio/help/">Licensing &amp; install help</a>.</p>
+			</article>
+
+			<aside class="buy-box" data-buy-box="sweetener" aria-label="Buy"></aside>
+
+		</div>
+
+	</main>
+
+	<div data-include="/shared/components/footer.html"></div>
+
+	<script src="/audio/js/plugins.js"></script>
+	<script src="/audio/js/store.js"></script>
+
+</body>
+
+</html>

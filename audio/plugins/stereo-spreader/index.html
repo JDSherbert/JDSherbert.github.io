@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Sherbert Stereo Spreader | Sherbert Audio</title>
+	<meta name="description" content="A stereo utility plugin: widen or narrow a stereo signal, rebalance or flip each side and pan the result, with input and output meters.">
+	<meta property="og:type" content="product">
+	<meta property="og:title" content="Sherbert Stereo Spreader">
+	<meta property="og:description" content="A stereo utility plugin: widen or narrow a stereo signal, rebalance or flip each side and pan the result, with input and output meters.">
+	<meta property="og:image" content="https://jdsherbert.github.io/assets/images/branding/bat_logo_2_white.png">
+	<link rel="icon" href="/favicon.png">
+	<link rel="stylesheet" href="/shared/css/base.css">
+	<script src="/shared/js/site.js" defer></script>
+</head>
+
+<body data-brand="audio">
+
+	<div data-include="/audio/components/navbar.html"></div>
+
+	<main class="container">
+
+		<p class="breadcrumb"><a href="/audio/">Sherbert Audio</a> / <a href="/audio/plugins/">Plugins</a> / Stereo Spreader</p>
+
+		<div class="product">
+
+			<article class="prose">
+				<h1>Sherbert Stereo Spreader</h1>
+				<div class="product-media thumb-tile">Stereo Spreader</div>
+
+				<p>A stereo utility: widen or narrow a stereo signal, rebalance or flip each side, and pan the result, with input and output meters to see what you're doing.</p>
+
+				<h2>Controls</h2>
+				<div class="table-wrap"><table>
+					<thead><tr><th>Control</th><th>Range</th><th>What it does</th></tr></thead>
+					<tbody>
+						<tr><td><strong>Width</strong></td><td>0 to 200 %</td><td>Stereo width in the mid/side domain. 100 % leaves the signal unchanged, 0 % is mono, 200 % doubles the side signal.</td></tr>
+						<tr><td><strong>Pan</strong></td><td>−100 to +100 %</td><td>Moves the whole stereo image left or right (constant-power pan law).</td></tr>
+						<tr><td><strong>Trim L / R</strong></td><td>−24 to +6 dB</td><td>Independent gain for each channel, before the width stage.</td></tr>
+						<tr><td><strong>Separation</strong></td><td>0 to 100 %</td><td>Blends the left and right channels towards each other. 100 % is fully separated, 0 % is mono.</td></tr>
+						<tr><td><strong>Invert L / R</strong></td><td>on / off</td><td>Flips the polarity of one channel, e.g. to fix a phase problem between two mics.</td></tr>
+						<tr><td><strong>IN / OUT meters</strong></td><td></td><td>Peak levels before and after processing.</td></tr>
+					</tbody>
+				</table></div>
+				<p>Every control glides to new values, so automating them doesn't click or zip. Processing order: polarity, trim, width, separation, pan.</p>
+
+				<h2>Install</h2>
+				<p>Copy the plugin into your plugin folder, then rescan in your DAW. Folder paths, the licence key and macOS/Windows security prompts are covered in <a href="/audio/help/">Licensing &amp; install help</a>.</p>
+			</article>
+
+			<aside class="buy-box" data-buy-box="stereo-spreader" aria-label="Buy"></aside>
+
+		</div>
+
+	</main>
+
+	<div data-include="/shared/components/footer.html"></div>
+
+	<script src="/audio/js/plugins.js"></script>
+	<script src="/audio/js/store.js"></script>
+
+</body>
+
+</html>

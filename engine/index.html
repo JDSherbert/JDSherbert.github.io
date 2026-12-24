@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Sherbert Engine | A C++20 game engine and editor for game jams</title>
+	<meta name="description" content="Sherbert Engine is a C++20 game engine with its own editor: Vulkan PBR rendering, Jolt physics, animation, multiplayer and C# scripting. Built for game jams.">
+	<meta property="og:type" content="website">
+	<meta property="og:title" content="Sherbert Engine">
+	<meta property="og:description" content="A C++20 game engine with its own editor, built for game jams: Vulkan PBR rendering, Jolt physics, animation and C# scripting.">
+	<meta property="og:image" content="https://jdsherbert.github.io/engine/images/SherbertEngineBanner.png">
+	<link rel="icon" href="/engine/images/SherbertEngineLogo.png">
+	<link rel="stylesheet" href="/shared/css/base.css">
+	<script src="/shared/js/site.js" defer></script>
+	<style>
+		.brand img { border-radius: 6px; }
+		.engine-banner { width: min(560px, 100%); margin: 0 auto 28px; border-radius: var(--radius); }
+		.stack td:first-child { color: var(--text-muted); white-space: nowrap; }
+	</style>
+</head>
+
+<body data-brand="engine">
+
+	<div data-include="/engine/components/navbar.html"></div>
+
+	<main>
+
+		<section class="hero">
+			<div class="container">
+				<img src="/engine/images/SherbertEngineBanner.png" class="engine-banner" alt="Sherbert Engine">
+				<span class="eyebrow">In development · Windows</span>
+				<h1>A game engine built for game jams.</h1>
+				<p class="lead">
+					A C++20 engine with its own editor: quick to set up, predictable to work with,
+					and able to make small 2D and 3D games fast. Write game code in C# or as C++ plugins.
+				</p>
+				<div class="btn-row">
+					<a class="btn btn-primary" href="#features">What's in it</a>
+					<a class="btn" href="#download">Get early builds</a>
+				</div>
+			</div>
+		</section>
+
+		<div class="strip">C++20 &nbsp;•&nbsp; Vulkan &nbsp;•&nbsp; C# scripting &nbsp;•&nbsp; Jolt Physics &nbsp;•&nbsp; ECS</div>
+
+		<section class="section">
+			<div class="container">
+				<div class="section-head">
+					<h2>Why another engine?</h2>
+					<p>
+						The aim is the power of Unreal or Unity with more flexibility. The core pieces sit behind
+						interfaces so they can be swapped: the graphics layer, for one, is modelled on WebGPU, so a
+						browser backend can sit beside Vulkan. It's being proven on a real game: a port of <em>Fractal Gear</em>.
+					</p>
+				</div>
+			</div>
+		</section>
+
+		<section class="section" id="features">
+			<div class="container">
+				<div class="section-head">
+					<h2>What's in it today</h2>
+				</div>
+
+				<div class="feature-list">
+					<div class="card">
+						<h3>Rendering</h3>
+						<ul>
+							<li>Vulkan renderer behind a WebGPU-shaped graphics layer</li>
+							<li>Bindless PBR materials and image-based lighting</li>
+							<li>Cascaded sun shadows, spot and point light shadows</li>
+							<li>Ambient occlusion, fog, decals and glass refraction</li>
+							<li>HDR, bloom, exposure and a choice of tonemappers</li>
+							<li>Render textures, for mirrors, portals and security cameras</li>
+							<li>Self-describing shaders with live hot reload</li>
+						</ul>
+					</div>
+					<div class="card">
+						<h3>Physics</h3>
+						<ul>
+							<li>Jolt physics on a fixed-rate tick, with interpolation</li>
+							<li>Colliders, zones, ray and shape queries</li>
+							<li>Character controller, joints and ragdolls</li>
+							<li>Vehicles: wheels, engines, gearboxes, wings, thrusters and buoyancy</li>
+							<li>Structures: bodies built of pieces that break apart</li>
+							<li>2D physics on a locked plane</li>
+						</ul>
+					</div>
+					<div class="card">
+						<h3>Animation &amp; effects</h3>
+						<ul>
+							<li>Animation graphs with blend spaces and masked layers</li>
+							<li>IK with rigs, grips and profiles</li>
+							<li>Bone sockets, events and spans</li>
+							<li>Particles with trails, ribbons and collision</li>
+						</ul>
+					</div>
+					<div class="card">
+						<h3>Audio</h3>
+						<ul>
+							<li>Runs on <a href="/slag/">SLAG</a>, its own audio middleware</li>
+							<li>A mixer with buses, meters and reverb</li>
+							<li>3D sound with distance curves, and muffling behind walls</li>
+							<li>Reverb zones, and streamed music</li>
+						</ul>
+					</div>
+					<div class="card">
+						<h3>2D &amp; game UI</h3>
+						<ul>
+							<li>Sprites, sorting layers and flipbooks</li>
+							<li>2D and 3D mixed in one World</li>
+							<li>A UI Editor, for menus, HUDs and panels in the 3D world</li>
+							<li>Text that stays sharp at any size</li>
+						</ul>
+					</div>
+					<div class="card">
+						<h3>Multiplayer</h3>
+						<ul>
+							<li>Client-server, with one player hosting or a dedicated server</li>
+							<li><code>[Replicated]</code> fields and remote calls in C#</li>
+							<li>Predicted characters and lag compensation</li>
+							<li>Test several players from the editor's Play button</li>
+						</ul>
+					</div>
+					<div class="card">
+						<h3>Game code</h3>
+						<ul>
+							<li>C# scripts as components, with fields in the Inspector</li>
+							<li>Rebuilt in the background by the editor</li>
+							<li>C++ game code and engine extensions as plugins</li>
+							<li>An AI plugin: sight, hearing and a stack of behaviours</li>
+							<li>Input Maps, gamepads and local multiplayer</li>
+						</ul>
+					</div>
+					<div class="card">
+						<h3>Editor</h3>
+						<ul>
+							<li>Launcher, projects and sample projects</li>
+							<li>Selection, gizmos, undo, Play / Pause / Step</li>
+							<li>Material, particle, animation, IK and UI editors</li>
+							<li>Asset Drawer with thumbnails and 3D import preview</li>
+							<li>Dark and light themes</li>
+						</ul>
+					</div>
+					<div class="card">
+						<h3>Content &amp; shipping</h3>
+						<ul>
+							<li>Import glTF, FBX and OBJ, including skinned characters and animations</li>
+							<li>PNG, JPG, TGA, BMP and PSD images, with reimport</li>
+							<li>Prototypes (prefabs) with variants</li>
+							<li>Package a finished game for Windows</li>
+							<li>A command line for importing, testing and packaging</li>
+						</ul>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<section class="section" id="gallery">
+			<div class="container">
+				<div class="section-head">
+					<h2>Work in progress</h2>
+					<p>Straight from development.</p>
+				</div>
+				<div class="gallery">
+					<figure><img src="/engine/images/RenderTest2.gif" alt="PBR rendering test" loading="lazy"><figcaption>Rendering</figcaption></figure>
+					<figure><img src="/engine/images/PhysicsTest3.gif" alt="Physics test" loading="lazy"><figcaption>Jolt physics</figcaption></figure>
+					<figure><img src="/engine/images/AnimationIsHard.gif" alt="Skeletal animation test" loading="lazy"><figcaption>Skeletal animation</figcaption></figure>
+					<figure><img src="/engine/images/ParticleTest.gif" alt="Particle system test" loading="lazy"><figcaption>Particles</figcaption></figure>
+					<figure><img src="/engine/images/PhysicsTest2.gif" alt="Physics sandbox" loading="lazy"><figcaption>Physics sandbox</figcaption></figure>
+					<figure><img src="/engine/images/Selection.gif" alt="Editor selection and gizmos" loading="lazy"><figcaption>Editor selection</figcaption></figure>
+				</div>
+			</div>
+		</section>
+
+		<section class="section" id="roadmap">
+			<div class="container">
+				<div class="section-head">
+					<h2>On the roadmap</h2>
+					<p>Not there yet:</p>
+				</div>
+				<ul class="tags">
+					<li class="tag">Tilemaps</li>
+					<li class="tag">Lit sprites</li>
+					<li class="tag">Rendered water</li>
+					<li class="tag">Adaptive music</li>
+					<li class="tag">Browser games (WebGPU)</li>
+					<li class="tag">Online play in the browser</li>
+					<li class="tag">Linux</li>
+					<li class="tag">macOS</li>
+				</ul>
+
+				<h3 style="margin-top: 32px;">Tech stack</h3>
+				<div class="table-wrap stack"><table>
+					<tbody>
+						<tr><td>Language</td><td>C++20, C# (.NET 10) for game scripts</td></tr>
+						<tr><td>Graphics</td><td>Vulkan (dynamic rendering), HLSL compiled to SPIR-V</td></tr>
+						<tr><td>ECS</td><td>EnTT</td></tr>
+						<tr><td>Physics</td><td>Jolt Physics</td></tr>
+						<tr><td>Audio</td><td><a href="/slag/">SLAG</a> (in-house)</td></tr>
+						<tr><td>Networking</td><td>ENet</td></tr>
+						<tr><td>Window &amp; input</td><td>GLFW, SDL3 (gamepads)</td></tr>
+						<tr><td>Editor UI</td><td>Dear ImGui (docking), ImGuizmo</td></tr>
+						<tr><td>Import</td><td>Assimp, stb</td></tr>
+						<tr><td>Build</td><td>CMake, Ninja, vcpkg, MSVC</td></tr>
+					</tbody>
+				</table></div>
+			</div>
+		</section>
+
+		<section class="section" id="devlog">
+			<div class="container">
+				<div class="section-head">
+					<h2>From the devlog</h2>
+				</div>
+				<div data-latest-posts="engine" data-count="3"></div>
+				<p style="margin-top:20px;"><a href="/blog/#engine">All engine posts →</a></p>
+			</div>
+		</section>
+
+		<section class="section" id="download">
+			<div class="container" style="text-align:center;">
+				<span class="eyebrow">Download</span>
+				<h2>Not public yet</h2>
+				<p class="muted" style="max-width:560px; margin: 0 auto 24px;">
+					Sherbert Engine is in active development and not yet available to download.
+					Early builds will appear here first. Follow along on the blog or Discord.
+				</p>
+				<!-- TODO: when builds are ready, replace with the download / itch.io link, e.g.
+				<a class="btn btn-primary" href="https://jdsherbert.itch.io/sherbert-engine">Download for Windows</a>
+				-->
+				<div class="btn-row">
+					<a class="btn" href="/blog/#engine">Devlog</a>
+					<a class="btn" href="https://discord.gg/JDdecZ3" target="_blank" rel="noopener">Discord</a>
+				</div>
+			</div>
+		</section>
+
+	</main>
+
+	<div data-include="/shared/components/footer.html"></div>
+
+	<script src="/blog/posts.js"></script>
+	<script src="/blog/post-list.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>A hundred guards walk into a room | JDSherbert</title>
+	<meta name="description" content="I went to pick a limit for how many sight checks my AI could make each frame. The measurement said I was asking the wrong question.">
+	<meta property="og:type" content="article">
+	<meta property="og:title" content="A hundred guards walk into a room">
+	<meta property="og:description" content="I went to pick a limit for how many sight checks my AI could make each frame. The measurement said I was asking the wrong question.">
+	<meta property="og:url" content="https://jdsherbert.github.io/blog/a-hundred-guards/">
+	<meta property="og:image" content="https://jdsherbert.github.io/engine/images/SherbertEngineBanner.png">
+	<link rel="canonical" href="https://jdsherbert.github.io/blog/a-hundred-guards/">
+	<link rel="alternate" type="application/rss+xml" title="JDSherbert's blog" href="/blog/feed.xml">
+	<link rel="icon" href="/favicon.png">
+	<link rel="stylesheet" href="/shared/css/base.css">
+	<script src="/shared/js/site.js" defer></script>
+</head>
+
+<body data-brand="engine">
+
+	<div data-include="/engine/components/navbar.html"></div>
+
+	<main class="container post">
+
+		<p class="breadcrumb"><a href="/blog/">Blog</a> / <a href="/blog/#engine">Sherbert Engine</a></p>
+
+		<article class="prose">
+			<time class="faint" datetime="2026-12-24">24 December 2026</time>
+			<h1>A hundred guards walk into a room</h1>
+			<p class="lead">I went to pick a limit for how many sight checks my AI could make each frame. The measurement said I was asking the wrong question.</p>
+
+<p>Guards in Sherbert Engine see by drawing a line from their eyes to whatever they're looking for, and checking whether anything's in the way. The design said to put a ceiling on how many of those lines are drawn each frame, and to <em>measure a hundred guards first</em>, so the number would come from evidence and not a guess.</p>
+<p>So I built a crowd. A hundred guards, 36 walls and four people running about.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>World</th><th>A frame</th></tr></thead>
+<tbody>
+<tr><td>Bodies only</td><td>0.7 ms</td></tr>
+<tr><td>With sight and hearing</td><td>0.9 ms</td></tr>
+<tr><td>With sight, hearing and brains, walking about</td><td>1.8 ms</td></tr>
+</tbody>
+</table></div>
+<p>Two tenths of a millisecond for all hundred to see and hear. On those numbers, job done.</p>
+
+<h2>The worst case</h2>
+<p>A ceiling is there for the bad day, though, so I made one: every guard looking for every other guard, in all directions. That's about 4,000 sight lines a frame, and the frame took <strong>40 ms</strong>. At 60 frames a second you get 16.</p>
+<p>"Too many lines, so add the ceiling" was the obvious answer. But 40 ms across 4,000 lines is 10 µs each, and it should cost well under 1 µs to check one line among a hundred or so objects. The number of lines wasn't the problem. The price of each one was.</p>
+<p>Reading the code explained it. <strong>Every sight line tested every visible object in the world.</strong> My test world only had 140. I added 2,000 small props and measured one line again:</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Objects in the world</th><th>One sight line</th></tr></thead>
+<tbody>
+<tr><td>140</td><td>5.1 µs</td></tr>
+<tr><td>2,140</td><td>64 µs</td></tr>
+</tbody>
+</table></div>
+<p>A real level has thousands of objects, so a handful of guards would have been expensive. The ceiling couldn't have saved me: at 64 µs each, a whole millisecond buys you 15.</p>
+
+<h2>The fix</h2>
+<p>The first sight line of each frame now sorts the world's objects into a tree: split them in half by position, then split each half, down to four in each group. A line only looks inside the boxes it passes through and skips the rest. Building the tree costs about as much as a <em>single</em> line used to.</p>
+<div class="table-wrap"><table>
+<thead><tr><th></th><th>Before</th><th>After</th></tr></thead>
+<tbody>
+<tr><td>One sight line, 140 objects</td><td>5.1 µs</td><td>0.7 µs</td></tr>
+<tr><td>One sight line, 2,140 objects</td><td>64 µs</td><td>0.9 µs</td></tr>
+<tr><td>A hundred guards all watching each other</td><td>40 ms</td><td>11 ms</td></tr>
+</tbody>
+</table></div>
+<p>Then I built the ceiling as well. Guards who don't get a turn go to the front of the queue next frame. That takes the worst case down to 3 ms.</p>
+
+<h2>Two ways to measure nothing</h2>
+<p>My first count of sight lines said zero. Each script was quietly getting a counter of its own. I fixed that, and it said zero again, because I was running an old build of the plugin. If I'd been hoping for a small number, I might have believed it.</p>
+
+<h2>What I took from it</h2>
+<ul>
+<li><strong>Measure before you decide.</strong> At the old speed I'd have picked a ceiling of a few dozen. Crowds of guards would have been slow to notice anything, and the real fault would have stayed hidden behind it.</li>
+<li><strong>Divide by the work.</strong> "10 µs a line" is a much louder number than "40 ms a frame".</li>
+<li><strong>Test at ten times the size you need today.</strong> 140 objects hid everything.</li>
+</ul>
+<p class="faint">Measured in an optimised build, on a 24-core processor and an RTX 4090.</p>
+
+		</article>
+
+		<nav class="post-end" aria-label="More posts">
+			<a href="/blog/">← All posts</a>
+			<a href="/blog/what-sherbert-engine-can-do/">Read next: What Sherbert Engine can do now →</a>
+		</nav>
+
+	</main>
+
+	<div data-include="/shared/components/footer.html"></div>
+
+</body>
+
+</html>

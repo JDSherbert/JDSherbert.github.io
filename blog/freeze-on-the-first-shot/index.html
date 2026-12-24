@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>The freeze on the first shot | JDSherbert</title>
+	<meta name="description" content="Fire the rocket launcher, and the whole game stops for half a second. Once. Two faults, and an experiment that never happened.">
+	<meta property="og:type" content="article">
+	<meta property="og:title" content="The freeze on the first shot">
+	<meta property="og:description" content="Fire the rocket launcher, and the whole game stops for half a second. Once. Two faults, and an experiment that never happened.">
+	<meta property="og:url" content="https://jdsherbert.github.io/blog/freeze-on-the-first-shot/">
+	<meta property="og:image" content="https://jdsherbert.github.io/engine/images/SherbertEngineBanner.png">
+	<link rel="canonical" href="https://jdsherbert.github.io/blog/freeze-on-the-first-shot/">
+	<link rel="alternate" type="application/rss+xml" title="JDSherbert's blog" href="/blog/feed.xml">
+	<link rel="icon" href="/favicon.png">
+	<link rel="stylesheet" href="/shared/css/base.css">
+	<script src="/shared/js/site.js" defer></script>
+</head>
+
+<body data-brand="engine">
+
+	<div data-include="/engine/components/navbar.html"></div>
+
+	<main class="container post">
+
+		<p class="breadcrumb"><a href="/blog/">Blog</a> / <a href="/blog/#engine">Sherbert Engine</a></p>
+
+		<article class="prose">
+			<time class="faint" datetime="2026-12-24">24 December 2026</time>
+			<h1>The freeze on the first shot</h1>
+			<p class="lead">Fire the rocket launcher, and the whole game stops for half a second. Once. Two faults, and an experiment that never happened.</p>
+
+<p>Pick up the rocket launcher, fire, and the game freezes. Fire again and it's fine, for the rest of the session.</p>
+<p><strong>Slow once, then never again</strong> nearly always means something is being loaded on first use. I'd fixed a freeze like it before, caused by oversized images, so I had a guess ready: the rocket's textures are too big.</p>
+
+<h2>Narrowing it down</h2>
+<p>I had a test play the same thing every time: wait 60 frames, pick the weapon, wait, fire. Then I put a stopwatch round each step of the shot, in the optimised build.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Step</th><th>Time</th></tr></thead>
+<tbody>
+<tr><td>Play the firing effects</td><td>0 ms</td></tr>
+<tr><td><strong>Spawn the rocket</strong></td><td><strong>459 ms</strong></td></tr>
+<tr><td>Launch it</td><td>1 ms</td></tr>
+</tbody>
+</table></div>
+<p>Then I took pieces out of the rocket. Without its smoke trail: 420 ms. Without its material: 6 ms. So the time was in the material, which means its textures: three of them, 67 MB in all.</p>
+<p>Guess confirmed? Not quite. Those textures were already in the format the graphics card wants, so loading them should have been little more than a copy. In the debug build it worked out at about 50 ns for every byte. Copying memory costs well under 1 ns a byte.</p>
+
+<h2>The experiment that never happened</h2>
+<p>I'd nearly ruled the textures out by then. Early on, I re-imported them at a quarter of the size and timed the shot again. No difference: 438 ms. Taken at face value, that clears them completely.</p>
+<p>But the files on disk hadn't shrunk. The importer was ignoring the size limit for textures that come inside a model. "It made no difference" and "it didn't apply" look the same from the outside, and I'd only checked the timing.</p>
+
+<h2>One byte at a time</h2>
+<p>This is how the engine read a file. It's a common bit of C++ and it looks harmless:</p>
+<pre><code>std::vector&lt;uint8_t&gt; bytes((std::istreambuf_iterator&lt;char&gt;(stream)),
+                           std::istreambuf_iterator&lt;char&gt;());</code></pre>
+<p>It asks the stream for one character, adds it to the vector, checks for the end, and goes round again. The disk isn't the problem, as the stream reads ahead in blocks. The cost is several small function calls <em>per byte</em>, 67 million times. And because nobody told the vector how much was coming, it keeps outgrowing its space and copying everything somewhere bigger.</p>
+<p>Fine for a 2 KB settings file. Terrible for a 22 MB texture. The fix is to ask how big the file is, make room once, and read it in one call:</p>
+<pre><code>std::vector&lt;uint8_t&gt; bytes(static_cast&lt;size_t&gt;(stream-&gt;Size()));
+if (stream-&gt;ReadAt(0, bytes.data(), bytes.size()) != bytes.size()) { /* report it */ }</code></pre>
+<p>Every loose asset in the engine was being read the old way. The rocket was just the first thing big enough to notice.</p>
+
+<h2>The second fault</h2>
+<p>When you press Play, the engine looks through the world for anything a script might spawn and loads it up front. So why hadn't it found the rocket?</p>
+<p>Because the weapons had since moved into a database, and the player only pointed at the database. The search didn't look inside those, so it stopped there. Nothing broke and nothing was logged. The weapons just quietly went back to loading on first use.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Spawning the rocket</th><th>Before</th><th>After</th></tr></thead>
+<tbody>
+<tr><td>Optimised</td><td>0.43 s</td><td>2 ms</td></tr>
+<tr><td>Debug</td><td>3.3 s</td><td>4 ms</td></tr>
+</tbody>
+</table></div>
+<p>Both fixes matter. Reading faster makes the work cheaper everywhere. Loading early moves it to a moment when nobody's waiting. With only the second, three seconds of debug-build loading would have moved to the start of play instead.</p>
+
+<h2>What I took from it</h2>
+<ul>
+<li><strong>A right answer can still be the wrong thing to fix.</strong> It <em>was</em> the textures. Shrinking them would have hidden both faults until the next big asset.</li>
+<li><strong>When an experiment changes nothing, check it was applied.</strong></li>
+<li><strong>Divide the time by the work.</strong> "50 ns a byte" tells you far more than "3 seconds".</li>
+<li><strong>Loading ahead fails silently, so make it speak up.</strong> The log now warns whenever the game stops to load something, and says what asked for it.</li>
+</ul>
+
+		</article>
+
+		<nav class="post-end" aria-label="More posts">
+			<a href="/blog/">← All posts</a>
+			<a href="/blog/a-hundred-guards/">Read next: A hundred guards walk into a room →</a>
+		</nav>
+
+	</main>
+
+	<div data-include="/shared/components/footer.html"></div>
+
+</body>
+
+</html>

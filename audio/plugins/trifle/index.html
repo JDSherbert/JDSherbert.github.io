@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Sherbert Trifle | Sherbert Audio</title>
+	<meta name="description" content="A simple, musical three-band EQ plugin in the style of a console channel strip, with a live spectrum analyser.">
+	<meta property="og:type" content="product">
+	<meta property="og:title" content="Sherbert Trifle">
+	<meta property="og:description" content="A simple, musical three-band EQ plugin in the style of a console channel strip, with a live spectrum analyser.">
+	<meta property="og:image" content="https://jdsherbert.github.io/assets/images/branding/bat_logo_2_white.png">
+	<link rel="icon" href="/favicon.png">
+	<link rel="stylesheet" href="/shared/css/base.css">
+	<script src="/shared/js/site.js" defer></script>
+</head>
+
+<body data-brand="audio">
+
+	<div data-include="/audio/components/navbar.html"></div>
+
+	<main class="container">
+
+		<p class="breadcrumb"><a href="/audio/">Sherbert Audio</a> / <a href="/audio/plugins/">Plugins</a> / Trifle</p>
+
+		<div class="product">
+
+			<article class="prose">
+				<h1>Sherbert Trifle</h1>
+				<div class="product-media thumb-tile">Trifle</div>
+
+				<p>A simple, musical three-band EQ in the style of a console channel strip, with a live spectrum analyser. Three layers, no fuss: dial in some low end, scoop or push the mids, add some air.</p>
+
+				<h2>Controls</h2>
+				<div class="table-wrap"><table>
+					<thead><tr><th>Section</th><th>Controls</th><th>What it does</th></tr></thead>
+					<tbody>
+						<tr><td><strong>Low</strong></td><td>Gain (±15 dB), Freq (30 Hz to 500 Hz)</td><td>Low shelf</td></tr>
+						<tr><td><strong>Mid</strong></td><td>Gain (±15 dB), Freq (200 Hz to 8 kHz), Q (0.3 to 4)</td><td>Bell: high Q is narrow and surgical, low Q broad and gentle</td></tr>
+						<tr><td><strong>High</strong></td><td>Gain (±15 dB), Freq (1.5 kHz to 18 kHz)</td><td>High shelf</td></tr>
+						<tr><td><strong>Output</strong></td><td>Trim (±12 dB)</td><td>Level after the EQ, for matching loudness when comparing with bypass</td></tr>
+					</tbody>
+				</table></div>
+				<p>The display shows the output spectrum, the input spectrum and the EQ curve on top, with a dot on each band's frequency. The spectrum is tilted 4.5 dB per octave so that pink noise, and most mixes, look flat.</p>
+				<p>Want more bands, filter slopes and drag-and-drop nodes? See <a href="/audio/plugins/prismeq/">Sherbert PrismEQ</a>.</p>
+
+				<h2>Install</h2>
+				<p>Copy the plugin into your plugin folder, then rescan in your DAW. Folder paths, the licence key and macOS/Windows security prompts are covered in <a href="/audio/help/">Licensing &amp; install help</a>.</p>
+			</article>
+
+			<aside class="buy-box" data-buy-box="trifle" aria-label="Buy"></aside>
+
+		</div>
+
+	</main>
+
+	<div data-include="/shared/components/footer.html"></div>
+
+	<script src="/audio/js/plugins.js"></script>
+	<script src="/audio/js/store.js"></script>
+
+</body>
+
+</html>

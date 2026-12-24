@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Blog | JDSherbert</title>
+	<meta name="description" content="Devlogs and writing from JDSherbert: Sherbert Audio plugins, Sherbert Engine, game audio and more.">
+	<link rel="alternate" type="application/rss+xml" title="JDSherbert's blog" href="/blog/feed.xml">
+	<link rel="icon" href="/favicon.png">
+	<link rel="stylesheet" href="/shared/css/base.css">
+	<script src="/shared/js/site.js" defer></script>
+</head>
+
+<body>
+
+	<div data-include="/components/navbar.html"></div>
+
+	<main>
+
+		<section class="hero hero-compact">
+			<div class="container">
+				<h1>Blog</h1>
+				<p class="lead">Devlogs, behind-the-scenes and game audio notes.</p>
+			</div>
+		</section>
+
+		<section class="container" style="max-width: 860px; padding-bottom: 40px;">
+
+			<!-- Posts are listed in /blog/posts.js. Link to /blog/#audio, #engine or #personal to pre-select a filter. -->
+			<div data-post-list></div>
+			<p class="faint" style="margin-top:24px;"><a href="/blog/feed.xml">RSS feed</a></p>
+
+		</section>
+
+	</main>
+
+	<div data-include="/shared/components/footer.html"></div>
+
+	<script src="/blog/posts.js"></script>
+	<script src="/blog/post-list.js"></script>
+
+</body>
+
+</html>

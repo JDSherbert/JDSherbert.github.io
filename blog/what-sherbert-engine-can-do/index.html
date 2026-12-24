@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>What Sherbert Engine can do now | JDSherbert</title>
+	<meta name="description" content="A tour of the engine as it stands: rendering, physics, 2D, game UI and multiplayer, and what's still missing.">
+	<meta property="og:type" content="article">
+	<meta property="og:title" content="What Sherbert Engine can do now">
+	<meta property="og:description" content="A tour of the engine as it stands: rendering, physics, 2D, game UI and multiplayer, and what's still missing.">
+	<meta property="og:url" content="https://jdsherbert.github.io/blog/what-sherbert-engine-can-do/">
+	<meta property="og:image" content="https://jdsherbert.github.io/engine/images/SherbertEngineBanner.png">
+	<link rel="canonical" href="https://jdsherbert.github.io/blog/what-sherbert-engine-can-do/">
+	<link rel="alternate" type="application/rss+xml" title="JDSherbert's blog" href="/blog/feed.xml">
+	<link rel="icon" href="/favicon.png">
+	<link rel="stylesheet" href="/shared/css/base.css">
+	<script src="/shared/js/site.js" defer></script>
+</head>
+
+<body data-brand="engine">
+
+	<div data-include="/engine/components/navbar.html"></div>
+
+	<main class="container post">
+
+		<p class="breadcrumb"><a href="/blog/">Blog</a> / <a href="/blog/#engine">Sherbert Engine</a></p>
+
+		<article class="prose">
+			<time class="faint" datetime="2026-12-24">24 December 2026</time>
+			<h1>What Sherbert Engine can do now</h1>
+			<p class="lead">A tour of the engine as it stands: rendering, physics, 2D, game UI and multiplayer, and what's still missing.</p>
+
+<p>Sherbert Engine is my own game engine: C++20 and Vulkan underneath, an editor on top, and C# for writing the game. It's built for game jams first, so the two things I care about most are that it's quick to set up and that it does what you'd guess it does.</p>
+<p>It isn't public yet. This is where it's got to.</p>
+
+<h2>Game code is plain C#</h2>
+<p>A script is a component. You write ordinary methods, put it on an entity, and the editor rebuilds it in the background. This is a real one I use for finding slow frames:</p>
+<pre><code>using System.Diagnostics;
+using Sherbert;
+
+public class HitchTimer : ScriptComponent
+{
+    readonly Stopwatch watch = Stopwatch.StartNew();
+    int frame;
+
+    void Update()
+    {
+        double ms = watch.Elapsed.TotalMilliseconds;
+        watch.Restart();
+        frame++;
+        if (ms &gt; 40) { Log.Info($&quot;Frame {frame} took {ms:0} ms&quot;); }
+    }
+}</code></pre>
+<p>Mark a field with <code>[Field]</code> and it shows up in the Inspector. If you'd rather write C++, game code and engine extensions can be plugins instead.</p>
+
+<h2>Physics you can build things out of</h2>
+<p>Physics runs on <a href="https://github.com/jrouwe/JoltPhysics" target="_blank" rel="noopener">Jolt</a>, on a fixed-rate tick. On top of the usual colliders and queries there are joints, ragdolls and a character controller, and vehicles with engines, gearboxes, wings, thrusters and buoyancy. The newest part is Structures: one body made of many pieces, where any piece can be knocked off.</p>
+
+<h2>2D isn't a separate engine</h2>
+<p>Sprites live in the same World as everything else, seen through an orthographic camera. They get sorting layers and flipbooks, and 2D physics is the same physics locked to a plane. That means 2D and 3D can mix without any special cases, which is what 2.5D games need.</p>
+
+<h2>Game UI</h2>
+<p>Menus, HUDs and panels in the 3D world are all made in a UI Editor and saved as one Asset, not as a pile of entities. Nothing polls: a script sets a value when it changes, and a UI that hasn't changed costs nothing that frame.</p>
+
+<h2>Multiplayer</h2>
+<p>One machine is the server, either a player's or a dedicated one. Networked entities send their positions, a field marked <code>[Replicated]</code> is sent whenever it changes, and remote calls cover the rest. Your own character is predicted so it feels immediate. To test it, you tell the Play button how many players you want, and it opens a window for each.</p>
+
+<h2>What's missing</h2>
+<ul>
+<li><strong>Tilemaps and lit sprites</strong>, the biggest gaps in 2D.</li>
+<li><strong>Rendered water.</strong> Things already float, but there's nothing to look at yet.</li>
+<li><strong>Anything that isn't Windows.</strong> Linux and the browser are on the list. The graphics layer is modelled on WebGPU so that a browser version can sit beside Vulkan.</li>
+<li><strong>A release.</strong> Early builds will appear on the <a href="/engine/#download">engine page</a> first.</li>
+</ul>
+<p>Along the way I keep a write-up of every bug that taught me something. I'll be posting the best ones here, starting with <a href="/blog/the-compiler-deleted-a-minus-sign/">the time the compiler deleted a minus sign</a>.</p>
+
+		</article>
+
+		<nav class="post-end" aria-label="More posts">
+			<a href="/blog/">← All posts</a>
+			<a href="/blog/how-game-audio-loops/">Read next: Where a loop point actually lives →</a>
+		</nav>
+
+	</main>
+
+	<div data-include="/shared/components/footer.html"></div>
+
+</body>
+
+</html>

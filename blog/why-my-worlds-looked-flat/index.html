@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Why my worlds looked flat | JDSherbert</title>
+	<meta name="description" content="The colours were right, the shadows were in the right place, and everything still looked like cardboard. One missing division by π.">
+	<meta property="og:type" content="article">
+	<meta property="og:title" content="Why my worlds looked flat">
+	<meta property="og:description" content="The colours were right, the shadows were in the right place, and everything still looked like cardboard. One missing division by π.">
+	<meta property="og:url" content="https://jdsherbert.github.io/blog/why-my-worlds-looked-flat/">
+	<meta property="og:image" content="https://jdsherbert.github.io/engine/images/SherbertEngineBanner.png">
+	<link rel="canonical" href="https://jdsherbert.github.io/blog/why-my-worlds-looked-flat/">
+	<link rel="alternate" type="application/rss+xml" title="JDSherbert's blog" href="/blog/feed.xml">
+	<link rel="icon" href="/favicon.png">
+	<link rel="stylesheet" href="/shared/css/base.css">
+	<script src="/shared/js/site.js" defer></script>
+</head>
+
+<body data-brand="engine">
+
+	<div data-include="/engine/components/navbar.html"></div>
+
+	<main class="container post">
+
+		<p class="breadcrumb"><a href="/blog/">Blog</a> / <a href="/blog/#engine">Sherbert Engine</a></p>
+
+		<article class="prose">
+			<time class="faint" datetime="2026-12-24">24 December 2026</time>
+			<h1>Why my worlds looked flat</h1>
+			<p class="lead">The colours were right, the shadows were in the right place, and everything still looked like cardboard. One missing division by π.</p>
+
+<p>For a while, everything I made in Sherbert Engine looked flat. Boxes had sides that were all about the same brightness. Shadows fell in the right places but were hardly there. Nothing was broken, no warning was logged, and it's the kind of problem that's very easy to blame on the art.</p>
+<p>Making the sun brighter only washed the picture out. That was the clue: everything was already so brightly lit that there was nothing for the sun to stand out from.</p>
+
+<h2>Is it the game or the engine?</h2>
+<p>I drew the same views again, changing only the lighting:</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Change</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td>Sun 3 times brighter</td><td>Paler, and still flat</td></tr>
+<tr><td>Sun 4 times brighter, sky light at less than half</td><td>Objects had a light side and a dark side, and shadows stood out</td></tr>
+</tbody>
+</table></div>
+<p>A sky shouldn't need turning down by half to look right. So I compared how the shader adds up the sun's light and the sky's:</p>
+<pre><code>diffuseBRDF   = ... * albedo / kPi;                          // the sun and lamps
+light.Diffuse = EvaluateIrradianceSH(normal) * ... * albedo; // the sky: no / kPi</code></pre>
+<p>One divides by π and the other doesn't. That isn't proof, as it depends on what <code>EvaluateIrradianceSH</code> hands back. But an existing test spelled it out: under a white sky, it returns π. The π went in, and nobody took it out. <strong>The sky was 3.14 times too bright</strong>, lighting every side of everything, shadows included.</p>
+
+<h2>Where the π comes from</h2>
+<p>Irradiance is all the light landing on a surface. Under an even sky it arrives from every direction at once, and that adds up to π times the brightness of the sky. A matt surface then scatters it back out in every direction, so each direction gets a π-th of it.</p>
+<p>For a white surface, π goes in and π comes out, and it looks exactly as bright as the sky. That's what you'd expect of white paper on an overcast day.</p>
+<p>My two halves lived in different files. The C++ multiplied by π, correctly. The shader had to divide, and didn't. Each one looked finished by itself.</p>
+<pre><code>light.Diffuse = EvaluateIrradianceSH(normal) / kPi * ... * albedo;</code></pre>
+<p>With that in, and no settings changed at all, the shapes came back. Here's a matt white ball under an even grey sky, on a scale of 0 to 255. It should match the sky behind it, give or take a slight sheen:</p>
+<div class="table-wrap"><table>
+<thead><tr><th></th><th>Sky</th><th>Ball</th></tr></thead>
+<tbody>
+<tr><td>Before</td><td>130</td><td><strong>231</strong></td></tr>
+<tr><td>After</td><td>130</td><td>136</td></tr>
+</tbody>
+</table></div>
+
+<h2>Why didn't a test notice?</h2>
+<p>I had tests that compare whole frames with reference pictures. They all passed, because <strong>the reference pictures were recorded from the renderer with the bug in it</strong>. A picture like that can tell you something changed. It can never tell you it was wrong from the start.</p>
+<p>The new test is the ball. "White under an even sky looks like the sky" needs no recording at all: the answer comes from outside the program.</p>
+
+<h2>What I took from it</h2>
+<ul>
+<li><strong>Have at least one test whose answer doesn't come from your own code.</strong></li>
+<li><strong>When a value crosses from one file to another, name its unit.</strong> Irradiance and radiance differ by π. Both names were right. Nobody had checked them against each other.</li>
+<li><strong>If something looks better with less of it, ask why there was so much.</strong></li>
+</ul>
+
+		</article>
+
+		<nav class="post-end" aria-label="More posts">
+			<a href="/blog/">← All posts</a>
+			<a href="/blog/freeze-on-the-first-shot/">Read next: The freeze on the first shot →</a>
+		</nav>
+
+	</main>
+
+	<div data-include="/shared/components/footer.html"></div>
+
+</body>
+
+</html>

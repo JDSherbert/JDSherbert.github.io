@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<!-- Blog post template: copy this folder to /blog/<post-slug>/, edit it, then list it in /blog/posts.js. -->
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="robots" content="noindex">   <!-- DELETE this line in real posts -->
+	<title>Post title | JDSherbert</title>
+	<meta name="description" content="One-sentence summary for search results and link previews.">
+	<meta property="og:type" content="article">
+	<meta property="og:title" content="Post title">
+	<meta property="og:description" content="One-sentence summary.">
+	<meta property="og:image" content="https://jdsherbert.github.io/assets/images/branding/bat_logo_2_white.png">
+	<link rel="icon" href="/favicon.png">
+	<link rel="stylesheet" href="/shared/css/base.css">
+	<script src="/shared/js/site.js" defer></script>
+</head>
+
+<!-- For a Sherbert Audio / Engine devlog, use <body data-brand="audio"> or "engine"
+     and that section's navbar (/audio/components/navbar.html, /engine/components/navbar.html) -->
+<body>
+
+	<div data-include="/components/navbar.html"></div>
+
+	<main class="container post">
+
+		<p class="breadcrumb"><a href="/blog/">Blog</a></p>
+
+		<article class="prose">
+			<span class="faint">20 November 2026</span>
+			<h1>Post title</h1>
+
+			<p>Opening paragraph.</p>
+
+			<h2>A section</h2>
+			<p>Text, <a href="#">links</a>, <code>code</code>.</p>
+
+			<!-- <img src="/blog/post-slug/screenshot.png" alt="What it shows"> -->
+		</article>
+
+	</main>
+
+	<div data-include="/shared/components/footer.html"></div>
+
+</body>
+
+</html>

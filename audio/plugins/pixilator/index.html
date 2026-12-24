@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Sherbert Pixilator | Sherbert Audio</title>
+	<meta name="description" content="A retro bit-crusher plugin with an arcade-cabinet look: fold, clip or wrap the signal, then crush its bit depth and sample rate.">
+	<meta property="og:type" content="product">
+	<meta property="og:title" content="Sherbert Pixilator">
+	<meta property="og:description" content="A retro bit-crusher plugin with an arcade-cabinet look: fold, clip or wrap the signal, then crush its bit depth and sample rate.">
+	<meta property="og:image" content="https://jdsherbert.github.io/audio/images/plugins/pixilator.gif">
+	<link rel="icon" href="/favicon.png">
+	<link rel="stylesheet" href="/shared/css/base.css">
+	<script src="/shared/js/site.js" defer></script>
+</head>
+
+<body data-brand="audio">
+
+	<div data-include="/audio/components/navbar.html"></div>
+
+	<main class="container">
+
+		<p class="breadcrumb"><a href="/audio/">Sherbert Audio</a> / <a href="/audio/plugins/">Plugins</a> / Pixilator</p>
+
+		<div class="product">
+
+			<article class="prose">
+				<h1>Sherbert Pixilator</h1>
+				<div class="product-media"><img src="/audio/images/plugins/pixilator.gif" alt="Sherbert Pixilator in use"></div>
+
+				<p>A retro bit-crusher with an arcade-cabinet look: drive the signal into a fold, clip or wrap stage, then crush its bit depth and sample rate.</p>
+
+				<h2>Controls</h2>
+				<div class="table-wrap"><table>
+					<thead><tr><th>Control</th><th>Range</th><th>What it does</th></tr></thead>
+					<tbody>
+						<tr><td><strong>Drive</strong></td><td>0 to 50 dB</td><td>Boosts the input before the mode stage. More drive, more distortion.</td></tr>
+						<tr><td><strong>Mode</strong></td><td>Fold / Clip / Wrap</td><td>What happens above full scale: Fold reflects it back down, Clip flattens it, Wrap jumps it to the other side.</td></tr>
+						<tr><td><strong>Resolution</strong></td><td>1 to 24 bit</td><td>Bit depth. 16 is subtle; 8 and below is classic crunch.</td></tr>
+						<tr><td><strong>Downsample</strong></td><td>1 to 40×</td><td>Lowers the effective sample rate, aliasing included.</td></tr>
+						<tr><td><strong>Mix</strong></td><td>0 to 100 %</td><td>Dry/wet blend (automate it from your DAW).</td></tr>
+					</tbody>
+				</table></div>
+				<p>Signal chain: drive, mode, downsample, bit depth, mix. Drive and Mix glide to new values, so automating them doesn't zip.</p>
+
+				<h2>Install</h2>
+				<p>Copy the plugin into your plugin folder, then rescan in your DAW. Folder paths, the licence key and macOS/Windows security prompts are covered in <a href="/audio/help/">Licensing &amp; install help</a>.</p>
+			</article>
+
+			<aside class="buy-box" data-buy-box="pixilator" aria-label="Buy"></aside>
+
+		</div>
+
+	</main>
+
+	<div data-include="/shared/components/footer.html"></div>
+
+	<script src="/audio/js/plugins.js"></script>
+	<script src="/audio/js/store.js"></script>
+
+</body>
+
+</html>

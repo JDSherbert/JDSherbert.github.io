@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+	<title>JDSherbert</title>
+	<link>https://jdsherbert.github.io/blog/</link>
+	<description>Devlogs and game audio notes from JDSherbert.</description>
+	<language>en-gb</language>
+	<atom:link href="https://jdsherbert.github.io/blog/feed.xml" rel="self" type="application/rss+xml"/>
+	<item>
+		<title>What Sherbert Engine can do now</title>
+		<link>https://jdsherbert.github.io/blog/what-sherbert-engine-can-do/</link>
+		<guid>https://jdsherbert.github.io/blog/what-sherbert-engine-can-do/</guid>
+		<pubDate>Thu, 24 Dec 2026 12:00:00 GMT</pubDate>
+		<description>A tour of the engine as it stands: rendering, physics, 2D, game UI and multiplayer, and what's still missing.</description>
+	</item>
+	<item>
+		<title>Where a loop point actually lives</title>
+		<link>https://jdsherbert.github.io/blog/how-game-audio-loops/</link>
+		<guid>https://jdsherbert.github.io/blog/how-game-audio-loops/</guid>
+		<pubDate>Thu, 24 Dec 2026 12:00:00 GMT</pubDate>
+		<description>Why a track that loops perfectly in your DAW clicks, gaps or restarts from the intro in a game, and how to write loop points that work.</description>
+	</item>
+	<item>
+		<title>The compiler deleted a minus sign</title>
+		<link>https://jdsherbert.github.io/blog/the-compiler-deleted-a-minus-sign/</link>
+		<guid>https://jdsherbert.github.io/blog/the-compiler-deleted-a-minus-sign/</guid>
+		<pubDate>Thu, 24 Dec 2026 12:00:00 GMT</pubDate>
+		<description>A physics joint came apart, but only in optimised builds. I fixed it, explained it, and got the explanation wrong.</description>
+	</item>
+	<item>
+		<title>EarShield assumes you'll make a mistake</title>
+		<link>https://jdsherbert.github.io/blog/earshield-assumes-youll-make-a-mistake/</link>
+		<guid>https://jdsherbert.github.io/blog/earshield-assumes-youll-make-a-mistake/</guid>
+		<pubDate>Thu, 24 Dec 2026 12:00:00 GMT</pubDate>
+		<description>How a hearing safety plugin is put together: what order things happen in, what it leaves out, and why it never waits for anything.</description>
+	</item>
+	<item>
+		<title>Why my worlds looked flat</title>
+		<link>https://jdsherbert.github.io/blog/why-my-worlds-looked-flat/</link>
+		<guid>https://jdsherbert.github.io/blog/why-my-worlds-looked-flat/</guid>
+		<pubDate>Thu, 24 Dec 2026 12:00:00 GMT</pubDate>
+		<description>The colours were right, the shadows were in the right place, and everything still looked like cardboard. One missing division by π.</description>
+	</item>
+	<item>
+		<title>The freeze on the first shot</title>
+		<link>https://jdsherbert.github.io/blog/freeze-on-the-first-shot/</link>
+		<guid>https://jdsherbert.github.io/blog/freeze-on-the-first-shot/</guid>
+		<pubDate>Thu, 24 Dec 2026 12:00:00 GMT</pubDate>
+		<description>Fire the rocket launcher, and the whole game stops for half a second. Once. Two faults, and an experiment that never happened.</description>
+	</item>
+	<item>
+		<title>A hundred guards walk into a room</title>
+		<link>https://jdsherbert.github.io/blog/a-hundred-guards/</link>
+		<guid>https://jdsherbert.github.io/blog/a-hundred-guards/</guid>
+		<pubDate>Thu, 24 Dec 2026 12:00:00 GMT</pubDate>
+		<description>I went to pick a limit for how many sight checks my AI could make each frame. The measurement said I was asking the wrong question.</description>
+	</item>
+</channel>
+</rss>

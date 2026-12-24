@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>SLAG | Audio middleware for games</title>
+	<meta name="description" content="SLAG is audio middleware for games, written from scratch in C++20 with a plain C interface: mixing, streaming, 3D sound, reverb and sample-accurate timing.">
+	<meta property="og:type" content="website">
+	<meta property="og:title" content="SLAG: audio middleware for games">
+	<meta property="og:description" content="The audio library behind Sherbert Engine, written from scratch in C++20 with a plain C interface.">
+	<meta property="og:image" content="https://jdsherbert.github.io/engine/images/SherbertEngineBanner.png">
+	<link rel="icon" href="/engine/images/SherbertEngineLogo.png">
+	<link rel="stylesheet" href="/shared/css/base.css">
+	<script src="/shared/js/site.js" defer></script>
+	<style>
+		.feature-list { grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); }
+	</style>
+</head>
+
+<body data-brand="engine">
+
+	<div data-include="/engine/components/navbar.html"></div>
+
+	<main>
+
+		<section class="hero">
+			<div class="container">
+				<span class="eyebrow">In development · Windows</span>
+				<h1>SLAG</h1>
+				<p class="lead">
+					The Sherbert Lowlevel Audio Gateway: audio middleware for games, written from scratch
+					in C++20 behind a plain C interface. It's what Sherbert Engine makes sound with.
+				</p>
+				<div class="btn-row">
+					<a class="btn btn-primary" href="#features">What it does</a>
+					<a class="btn" href="#studio">What's next</a>
+				</div>
+			</div>
+		</section>
+
+		<div class="strip">C++20 &nbsp;•&nbsp; C interface &nbsp;•&nbsp; WASAPI &nbsp;•&nbsp; WAV, FLAC, Ogg Vorbis, MP3</div>
+
+		<section class="section">
+			<div class="container">
+				<div class="section-head">
+					<h2>What it's for</h2>
+					<p>
+						A game hands SLAG its sounds and says what to play, where and how loud. SLAG decides which
+						ones are worth hearing, mixes them, places them in 3D and sends the result to the speakers.
+						It's a library of its own, so Sherbert Engine uses it without being tied to it.
+					</p>
+				</div>
+			</div>
+		</section>
+
+		<section class="section" id="features">
+			<div class="container">
+				<div class="section-head">
+					<h2>What it does today</h2>
+					<p>This is SLAG Lite, the runtime that ships inside Sherbert Engine.</p>
+				</div>
+
+				<div class="feature-list">
+					<div class="card">
+						<h3>Playback</h3>
+						<ul>
+							<li>Sounds held decoded, held compressed, or streamed from disk</li>
+							<li>Loads in the background, and can play a sound as soon as it's ready</li>
+							<li>Stops, pauses and volume changes fade, so they don't click</li>
+							<li>Live audio fed in as it arrives, such as voice chat or video</li>
+						</ul>
+					</div>
+					<div class="card">
+						<h3>Voices</h3>
+						<ul>
+							<li>Over 1,000 voices at once, with the 64 most important rendered by default</li>
+							<li>The rest go silent but keep their place, and fade back in when they matter again</li>
+							<li>Priorities, and limits per sound, bus, emitter or group</li>
+						</ul>
+					</div>
+					<div class="card">
+						<h3>3D sound</h3>
+						<ul>
+							<li>Panning for stereo, quad, 5.1 and 7.1</li>
+							<li>Distance curves for volume, filtering, spread and reverb</li>
+							<li>Doppler and directional sounds</li>
+							<li>Muffling for sounds behind walls or obstacles</li>
+							<li>Several listeners, for split screen</li>
+						</ul>
+					</div>
+					<div class="card">
+						<h3>Mixing</h3>
+						<ul>
+							<li>A tree of buses with meters, sends and bypass</li>
+							<li>Built-in reverb with presets, from small rooms to caves</li>
+							<li>Early convolution reverb, for the sound of a recorded space</li>
+							<li>A limiter on the master that's always on</li>
+						</ul>
+					</div>
+					<div class="card">
+						<h3>Timing</h3>
+						<ul>
+							<li>Starts and stops scheduled to the exact sample</li>
+							<li>Loop points, so an intro plays once and the rest repeats</li>
+							<li>Seeking, and a clock to keep gameplay in step with the music</li>
+						</ul>
+					</div>
+					<div class="card">
+						<h3>Analysis &amp; recording</h3>
+						<ul>
+							<li>Spectrum and level of a sound or a bus, live or worked out ahead of time</li>
+							<li>Beat and onset detection</li>
+							<li>Sounds generated in code</li>
+							<li>Recording the mix, and writing WAV files</li>
+						</ul>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<section class="section" id="design">
+			<div class="container">
+				<div class="section-head">
+					<h2>How it's built</h2>
+				</div>
+				<div class="table-wrap"><table>
+					<tbody>
+						<tr><td><strong>The audio thread never waits</strong></td><td>It doesn't allocate memory, take locks or read files. Decoding and loading happen on other threads.</td></tr>
+						<tr><td><strong>The game owns its files</strong></td><td>SLAG never opens one. The game hands over the bytes, or reads them when asked, so pack files just work.</td></tr>
+						<tr><td><strong>Quiet sounds are nearly free</strong></td><td>With 1,000 looping sounds playing, only 64 are rendered. A second of that takes about 40 ms to mix, in a debug build.</td></tr>
+						<tr><td><strong>It can be tested without speakers</strong></td><td>SLAG can render straight to memory, so automated tests check the actual samples that come out.</td></tr>
+						<tr><td><strong>It survives unplugged headphones</strong></td><td>It follows the system's output device, and carries on silently if there isn't one.</td></tr>
+					</tbody>
+				</table></div>
+
+				<h3 style="margin-top: 32px;">In code</h3>
+				<p class="muted">Looping music with an intro, from C. Error checks are left out to keep it short.</p>
+<pre><code>#include &lt;SLAG/SLAG.h&gt;
+
+SLAG_ContextParams params = SLAG_CONTEXT_PARAMS_INIT;
+SLAG_Context* context = NULL;
+SLAG_CreateContext(&amp;params, &amp;context);
+
+/* The game reads the file; SLAG is given its bytes. */
+SLAG_SoundId music = SLAG_INVALID_ID;
+SLAG_LoadSoundFromMemory(context, bytes, size, NULL, &amp;music);
+
+SLAG_PlaybackParams playback = SLAG_PLAYBACK_PARAMS_INIT;
+playback.looping   = 1;
+playback.loopStart = 96000; /* the intro before this plays once */
+
+SLAG_VoiceId voice = SLAG_INVALID_ID;
+SLAG_Play(context, music, &amp;playback, &amp;voice);
+
+/* Every frame: */
+SLAG_Update(context, deltaSeconds);
+
+/* Later, fade out over two seconds: */
+SLAG_Stop(context, voice, 2.0f);</code></pre>
+			</div>
+		</section>
+
+		<section class="section" id="studio">
+			<div class="container">
+				<div class="section-head">
+					<h2>What's next</h2>
+					<p>None of this is built yet.</p>
+				</div>
+				<div class="feature-list">
+					<div class="card">
+						<h3>In the browser</h3>
+						<p>The same runtime on the web, so browser games sound the same as the Windows version.</p>
+					</div>
+					<div class="card">
+						<h3>SLAG Studio</h3>
+						<p>
+							A separate tool for sound designers. Build a sound by wiring nodes together, press play
+							and hear it, then have the game drive it with events and parameters.
+						</p>
+					</div>
+					<div class="card">
+						<h3>Live link</h3>
+						<p>Connect Studio to a running game, change a sound and hear the difference without restarting.</p>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<section class="section" id="download">
+			<div class="container" style="text-align:center;">
+				<span class="eyebrow">Download</span>
+				<h2>Not public yet</h2>
+				<p class="muted" style="max-width:560px; margin: 0 auto 24px;">
+					SLAG isn't available on its own. It ships as part of Sherbert Engine, and early builds
+					of the engine will appear on its page first.
+				</p>
+				<div class="btn-row">
+					<a class="btn" href="/engine/">Sherbert Engine</a>
+					<a class="btn" href="/blog/how-game-audio-loops/">How game audio loops</a>
+					<a class="btn" href="https://discord.gg/JDdecZ3" target="_blank" rel="noopener">Discord</a>
+				</div>
+			</div>
+		</section>
+
+	</main>
+
+	<div data-include="/shared/components/footer.html"></div>
+
+</body>
+
+</html>

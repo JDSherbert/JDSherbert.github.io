@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>The compiler deleted a minus sign | JDSherbert</title>
+	<meta name="description" content="A physics joint came apart, but only in optimised builds. I fixed it, explained it, and got the explanation wrong.">
+	<meta property="og:type" content="article">
+	<meta property="og:title" content="The compiler deleted a minus sign">
+	<meta property="og:description" content="A physics joint came apart, but only in optimised builds. I fixed it, explained it, and got the explanation wrong.">
+	<meta property="og:url" content="https://jdsherbert.github.io/blog/the-compiler-deleted-a-minus-sign/">
+	<meta property="og:image" content="https://jdsherbert.github.io/engine/images/SherbertEngineBanner.png">
+	<link rel="canonical" href="https://jdsherbert.github.io/blog/the-compiler-deleted-a-minus-sign/">
+	<link rel="alternate" type="application/rss+xml" title="JDSherbert's blog" href="/blog/feed.xml">
+	<link rel="icon" href="/favicon.png">
+	<link rel="stylesheet" href="/shared/css/base.css">
+	<script src="/shared/js/site.js" defer></script>
+</head>
+
+<body data-brand="engine">
+
+	<div data-include="/engine/components/navbar.html"></div>
+
+	<main class="container post">
+
+		<p class="breadcrumb"><a href="/blog/">Blog</a> / <a href="/blog/#engine">Sherbert Engine</a></p>
+
+		<article class="prose">
+			<time class="faint" datetime="2026-12-24">24 December 2026</time>
+			<h1>The compiler deleted a minus sign</h1>
+			<p class="lead">A physics joint came apart, but only in optimised builds. I fixed it, explained it, and got the explanation wrong.</p>
+
+<p>A body hanging from a cone joint is supposed to swing inside a cone. In my engine's debug build, it did. In the optimised build, it swung far past the limit and pulled away from its own pivot.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>30° cone, body kicked at 6 m/s</th><th>Debug</th><th>Optimised</th></tr></thead>
+<tbody>
+<tr><td>Widest swing</td><td>34.0°</td><td>55.5°</td></tr>
+<tr><td>Body to pivot (should be 1 m)</td><td>1.006 m</td><td>1.54 m</td></tr>
+</tbody>
+</table></div>
+<p>A bug that only appears with optimisation on is usually one of three things: something uninitialised, a race between threads, or the optimiser doing something you didn't expect. The first two tend to give a different answer now and then. This one gave 55.468341827° every single time, to the last digit. That pointed at the optimiser.</p>
+
+<h2>Whose code?</h2>
+<p>I compiled the engine's whole physics module without optimisation and left everything else alone. Same number, to the last digit, so it wasn't my code.</p>
+<p>Next I found that my optimised build was compiling the headers of Jolt, the physics library, with the wrong settings, so the two sides disagreed about how some classes were laid out. That's a genuine bug, and it looked exactly like the answer. I fixed it, ran the test, and got 55.468341827° again. A real bug, but not <em>the</em> bug.</p>
+<p>That left Jolt itself, which was being built with <code>/fp:fast</code>, the compiler's "fast maths" mode. I rebuilt it with precise maths and the joint worked.</p>
+
+<h2>The wrong explanation</h2>
+<p>While switching to precise maths I'd hit a crash inside the code that keeps a joint within its cone. So I wrote down that fast maths had broken the cone limit. The cone joint failed, and here was the cone code. Neat.</p>
+<p>Nothing had actually shown that. The fix worked, so I didn't question the story, until I sat down to write up <em>how</em> the limit went wrong and the old measurements didn't fit. On the very first tick, the body had only swung about 7°, nowhere near its 30° limit. It was already in the wrong place.</p>
+
+<h2>Making it small</h2>
+<p>I took the engine away and wrote a 60-line program with only Jolt in it: one box, one joint, one kick. It failed the same way, and now each experiment took seconds. Building one file at a time with precise maths, then one function at a time, narrowed it down to a single line that both suspects shared:</p>
+<pre><code>return constraint_body1_to_world.Conjugated() * constraint_body2_to_world;</code></pre>
+<p><code>Conjugated()</code> reverses a rotation by flipping the sign of three of its four numbers. I tested it alone:</p>
+<div class="table-wrap"><table>
+<thead><tr><th><code>Conjugated()</code> of (0.5, 0.5, 0.5, 0.5)</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td>Should be</td><td>(-0.5, -0.5, -0.5, 0.5)</td></tr>
+<tr><td>With fast maths</td><td>(0.5, 0.5, 0.5, 0.5)</td></tr>
+</tbody>
+</table></div>
+<p>It handed back exactly what it was given.</p>
+
+<h2>Minus zero</h2>
+<p>A float keeps its sign in a bit of its own, so there are two zeros: <code>0.0</code> and <code>-0.0</code>. They compare as equal, but <code>-0.0</code> has the sign bit set and nothing else. That makes it a handy tool: XOR a number with <code>-0.0</code> and you flip its sign without touching the rest.</p>
+<pre><code>_mm_xor_ps(v, _mm_set_ps(0.0f, -0.0f, -0.0f, -0.0f)); // flip the first three signs</code></pre>
+<p>But <code>/fp:fast</code> is a deal. The compiler may rearrange your sums, and in return you promise not to care about certain details. One of them is <strong>the difference between 0.0 and -0.0</strong>.</p>
+<p>This line cares about nothing else. The compiler swapped <code>-0.0</code> for <code>0.0</code>, saw that XOR with zero does nothing, and removed it:</p>
+<pre><code>/fp:precise                        /fp:fast
+  movdqa  xmm0, (the sign bits)      movups  xmm0, [rcx]
+  xorps   xmm0, [rcx]                ret
+  ret</code></pre>
+<p>So a joint that asked "how far have you turned from where you started?" got nonsense back. This one started a third of a turn round, so while hanging perfectly still it believed it was twisted by 120°, and wrenched the body round to fix a problem that didn't exist. The limit's maths had been right all along. It was being lied to.</p>
+<p>The trick had worked for years. Then version 14.52 of Microsoft's build tools got better at optimising, and it didn't.</p>
+
+<h2>Someone had already fixed it</h2>
+<p>Jolt's author had met the same compiler, and <a href="https://github.com/jrouwe/JoltPhysics/pull/2222" target="_blank" rel="noopener">Jolt 5.7.0</a> flips the bits as whole numbers, which no maths setting can touch. Its release notes say of the bug: "This completely broke the simulation." That fix was out before my test first failed. I was on an older version, and hadn't read the newer notes.</p>
+
+<h2>What I took from it</h2>
+<ul>
+<li><strong>A fix that works doesn't prove you know the cause.</strong> Mine was right, and my explanation was wrong until I had to explain it to someone.</li>
+<li><strong>Check the story against the earliest evidence.</strong> The first tick already ruled out the limit.</li>
+<li><strong>Include a run that should fail.</strong> One round of tests said every setting worked, because I'd left <code>/fp:fast</code> out altogether. The run that was meant to fail is what caught it.</li>
+<li><strong>Read the newer release notes early.</strong> Someone may have had your bug already.</li>
+</ul>
+
+		</article>
+
+		<nav class="post-end" aria-label="More posts">
+			<a href="/blog/">← All posts</a>
+			<a href="/blog/earshield-assumes-youll-make-a-mistake/">Read next: EarShield assumes you'll make a mistake →</a>
+		</nav>
+
+	</main>
+
+	<div data-include="/shared/components/footer.html"></div>
+
+</body>
+
+</html>

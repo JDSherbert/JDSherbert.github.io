@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Sherbert Squeeze | Sherbert Audio</title>
+	<meta name="description" content="A clean, versatile compressor plugin with soft knee, sidechain high-pass, dual-mono detection and a mix knob for parallel compression.">
+	<meta property="og:type" content="product">
+	<meta property="og:title" content="Sherbert Squeeze">
+	<meta property="og:description" content="A clean, versatile compressor plugin with soft knee, sidechain high-pass, dual-mono detection and a mix knob for parallel compression.">
+	<meta property="og:image" content="https://jdsherbert.github.io/assets/images/branding/bat_logo_2_white.png">
+	<link rel="icon" href="/favicon.png">
+	<link rel="stylesheet" href="/shared/css/base.css">
+	<script src="/shared/js/site.js" defer></script>
+</head>
+
+<body data-brand="audio">
+
+	<div data-include="/audio/components/navbar.html"></div>
+
+	<main class="container">
+
+		<p class="breadcrumb"><a href="/audio/">Sherbert Audio</a> / <a href="/audio/plugins/">Plugins</a> / Squeeze</p>
+
+		<div class="product">
+
+			<article class="prose">
+				<h1>Sherbert Squeeze</h1>
+				<div class="product-media thumb-tile">Squeeze</div>
+
+				<p>A clean, versatile compressor: soft knee, sidechain high-pass, stereo or dual-mono detection and a mix knob for parallel compression.</p>
+
+				<h2>Controls</h2>
+				<div class="table-wrap"><table>
+					<thead><tr><th>Control</th><th>What it does</th></tr></thead>
+					<tbody>
+						<tr><td><strong>Threshold</strong></td><td>Level where compression starts (−60 to 0 dB).</td></tr>
+						<tr><td><strong>Ratio</strong></td><td>How hard it compresses above the threshold: 4:1 means 4 dB over becomes 1 dB over.</td></tr>
+						<tr><td><strong>Knee</strong></td><td>Width of the soft knee in dB. 0 is a hard knee; wider fades the compression in more gently.</td></tr>
+						<tr><td><strong>Make-Up</strong></td><td>Gain after compression, to win back the level it took away.</td></tr>
+						<tr><td><strong>Attack / Release</strong></td><td>How fast it clamps down and lets go.</td></tr>
+						<tr><td><strong>SC HPF</strong></td><td>High-passes the detector only, so kick and bass don't make the whole mix pump.</td></tr>
+						<tr><td><strong>Mix</strong></td><td>Blends in the uncompressed signal for parallel ("New York") compression.</td></tr>
+						<tr><td><strong>Dual Mono</strong></td><td>Off: both channels get the same gain reduction, so the stereo image stays put. On: left and right compress on their own.</td></tr>
+					</tbody>
+				</table></div>
+				<p>The curve display shows the compressor's input-to-output curve, with a dot riding it at the current input level.</p>
+
+				<h2>Install</h2>
+				<p>Copy the plugin into your plugin folder, then rescan in your DAW. Folder paths, the licence key and macOS/Windows security prompts are covered in <a href="/audio/help/">Licensing &amp; install help</a>.</p>
+			</article>
+
+			<aside class="buy-box" data-buy-box="squeeze" aria-label="Buy"></aside>
+
+		</div>
+
+	</main>
+
+	<div data-include="/shared/components/footer.html"></div>
+
+	<script src="/audio/js/plugins.js"></script>
+	<script src="/audio/js/store.js"></script>
+
+</body>
+
+</html>

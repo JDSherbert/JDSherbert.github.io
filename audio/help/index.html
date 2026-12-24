@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Licensing &amp; Install Help | Sherbert Audio</title>
+	<meta name="description" content="How to install Sherbert Audio plugins, activate a licence key, and get past macOS and Windows security prompts.">
+	<link rel="icon" href="/favicon.png">
+	<link rel="stylesheet" href="/shared/css/base.css">
+	<script src="/shared/js/site.js" defer></script>
+</head>
+
+<body data-brand="audio">
+
+	<div data-include="/audio/components/navbar.html"></div>
+
+	<main class="container" style="max-width: 820px;">
+
+		<section class="hero hero-compact" style="text-align:left;">
+			<span class="eyebrow">Sherbert Audio</span>
+			<h1>Licensing &amp; install help</h1>
+			<p class="muted">Everything you need to get a plugin running and unlocked.</p>
+		</section>
+
+		<article class="prose" style="padding-bottom: 40px;">
+
+			<h2 id="install">1. Install</h2>
+			<p>Download the zip for your system and unzip it. Copy the plugin into your plugin folder, then rescan plugins in your DAW.</p>
+			<div class="table-wrap"><table>
+				<thead><tr><th>System</th><th>VST3</th><th>AU (macOS only)</th></tr></thead>
+				<tbody>
+					<tr><td>Windows</td><td><code>C:\Program Files\Common Files\VST3</code></td><td></td></tr>
+					<tr><td>macOS</td><td><code>~/Library/Audio/Plug-Ins/VST3</code></td><td><code>~/Library/Audio/Plug-Ins/Components</code></td></tr>
+					<tr><td>Linux</td><td><code>~/.vst3</code></td><td></td></tr>
+				</tbody>
+			</table></div>
+			<p>The <code>Standalone</code> folder has an app that runs without a DAW.</p>
+
+			<h2 id="activate">2. Activate your licence</h2>
+			<p>Without a key, a plugin runs as a <strong>demo</strong>: every feature works, but the output fades to silence for 3 seconds once a minute.</p>
+			<ol>
+				<li>Open the plugin and click its <strong>info</strong> button.</li>
+				<li>Paste your licence key (it starts with <code>SHERBERT-</code>) into the licence field and activate it.</li>
+				<li>The plugin shows who it's licensed to, and the demo silence stops.</li>
+			</ol>
+			<div class="callout">
+				<p>Your key is checked on your computer. There's no account, no internet connection needed and nothing to log in to. It's fine if the key wraps over several lines in an email; line breaks and spaces are ignored.</p>
+			</div>
+			<p>Once entered, the key is saved for your user account, so it works in every project and every DAW on that computer:</p>
+			<div class="table-wrap"><table>
+				<thead><tr><th>System</th><th>Saved in</th></tr></thead>
+				<tbody>
+					<tr><td>Windows</td><td><code>%APPDATA%\JDSherbert\Licenses\</code></td></tr>
+					<tr><td>macOS</td><td><code>~/Library/Application Support/JDSherbert/Licenses/</code></td></tr>
+				</tbody>
+			</table></div>
+			<p>On a new computer, just enter the same key again.</p>
+
+			<h2 id="security">3. Security prompts</h2>
+			<h3>macOS: "can't be opened" / "Apple cannot check it for malicious software"</h3>
+			<p>The plugins aren't signed with a paid Apple Developer certificate yet, so macOS blocks them the first time. After copying them into place, open Terminal and run (with your plugin's name):</p>
+			<pre><code>xattr -cr ~/Library/Audio/Plug-Ins/VST3/"Sherbert EarShield.vst3"
+xattr -cr ~/Library/Audio/Plug-Ins/Components/"Sherbert EarShield.component"</code></pre>
+			<p>then restart your DAW. For the Standalone app, try to open it once, then go to <strong>System Settings → Privacy &amp; Security</strong> and click <strong>Open Anyway</strong>.</p>
+
+			<h3>Windows: SmartScreen</h3>
+			<p>SmartScreen may warn the first time you open a Standalone app. Click <strong>More info → Run anyway</strong>.</p>
+
+			<h2 id="faq">Questions</h2>
+
+			<details>
+				<summary>Where do I get my licence key?</summary>
+				<!-- TODO: describe exactly how itch.io delivers the key once that's set up -->
+				<p>Your key comes with your purchase. If you can't find it, <a href="/contact/">get in touch</a> with your order details and I'll resend it.</p>
+			</details>
+
+			<details>
+				<summary>I lost my key</summary>
+				<p><a href="/contact/">Get in touch</a> with the name and email you bought with, and I'll send it again.</p>
+			</details>
+
+			<details>
+				<summary>The key says it's for a different plugin</summary>
+				<p>Each key unlocks one plugin. Check you're pasting the key for the plugin you have open.</p>
+			</details>
+
+			<details>
+				<summary>Can I use it on more than one computer?</summary>
+				<p>Yes, on your own computers: enter the same key on each. Please don't share your key with other people.</p>
+			</details>
+
+			<details>
+				<summary>Something isn't working</summary>
+				<p>Tell me your system, DAW and plugin version on <a href="https://discord.gg/JDdecZ3" target="_blank" rel="noopener">Discord</a> or through the <a href="/contact/">contact page</a>.</p>
+			</details>
+
+		</article>
+
+	</main>
+
+	<div data-include="/shared/components/footer.html"></div>
+
+</body>
+
+</html>

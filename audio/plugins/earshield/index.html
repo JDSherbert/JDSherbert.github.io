@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Sherbert EarShield | Sherbert Audio</title>
+	<meta name="description" content="A real-time hearing safety limiter plugin: automatic loudness control, a hard output ceiling and an instant clamp on sudden level jumps.">
+	<meta property="og:type" content="product">
+	<meta property="og:title" content="Sherbert EarShield">
+	<meta property="og:description" content="A real-time hearing safety limiter plugin: automatic loudness control, a hard output ceiling and an instant clamp on sudden level jumps.">
+	<meta property="og:image" content="https://jdsherbert.github.io/audio/images/plugins/earshield.gif">
+	<link rel="icon" href="/favicon.png">
+	<link rel="stylesheet" href="/shared/css/base.css">
+	<script src="/shared/js/site.js" defer></script>
+</head>
+
+<body data-brand="audio">
+
+	<div data-include="/audio/components/navbar.html"></div>
+
+	<main class="container">
+
+		<p class="breadcrumb"><a href="/audio/">Sherbert Audio</a> / <a href="/audio/plugins/">Plugins</a> / EarShield</p>
+
+		<div class="product">
+
+			<article class="prose">
+				<h1>Sherbert EarShield</h1>
+				<div class="product-media"><img src="/audio/images/plugins/earshield.gif" alt="Sherbert EarShield in use"></div>
+
+				<p>EarShield is a real-time audio safety system first. Every design decision follows one rule: the plugin must never add instability, unpredictable behaviour or extra risk to the listener's hearing.</p>
+				<p>Put it last on your monitoring chain or on any track you don't trust, and it steers the level towards a target loudness, never lets the output go above the ceiling, and clamps hard the moment something jumps.</p>
+
+				<h2>Controls</h2>
+				<div class="table-wrap"><table>
+					<thead><tr><th>Control</th><th>Range</th><th>What it does</th></tr></thead>
+					<tbody>
+						<tr><td><strong>Input Gain</strong></td><td>−24 to +24 dB</td><td>Gain before everything else.</td></tr>
+						<tr><td><strong>Target LUFS</strong></td><td>−96 to 0 dB</td><td>The loudness the automatic gain steers towards (up to ±12 dB of correction).</td></tr>
+						<tr><td><strong>Release</strong></td><td>1 to 500 ms</td><td>How quickly the loudness correction follows the signal.</td></tr>
+						<tr><td><strong>Ceiling</strong></td><td>−96 to 0 dB</td><td>Hard limit: the output never goes above this.</td></tr>
+						<tr><td><strong>Bypass</strong></td><td>on / off</td><td>Passes the audio through untouched, with a short fade.</td></tr>
+					</tbody>
+				</table></div>
+				<p>The meter shows the raw input, the level before the ceiling and the final output. Sudden jumps in level trigger an instant safety clamp (about −14 dB for 100 ms) before the ceiling.</p>
+
+				<h2>Design</h2>
+				<ul>
+					<li><strong>Fail safe, not soft.</strong> It assumes mistakes will happen and limits the damage automatically, without relying on your reaction time.</li>
+					<li><strong>Hard real-time.</strong> No memory allocation and no locks on the audio thread. Processing is linear, bounded and deterministic.</li>
+					<li><strong>No lookahead.</strong> It responds immediately and predictably, with no added latency.</li>
+					<li>Works on mono and stereo tracks. Resizable from 50 to 200 %.</li>
+				</ul>
+
+				<h2>Install</h2>
+				<p>Copy the plugin into your plugin folder, then rescan in your DAW. Folder paths, the licence key and macOS/Windows security prompts are covered in <a href="/audio/help/">Licensing &amp; install help</a>.</p>
+			</article>
+
+			<aside class="buy-box" data-buy-box="earshield" aria-label="Buy"></aside>
+
+		</div>
+
+	</main>
+
+	<div data-include="/shared/components/footer.html"></div>
+
+	<script src="/audio/js/plugins.js"></script>
+	<script src="/audio/js/store.js"></script>
+
+</body>
+
+</html>

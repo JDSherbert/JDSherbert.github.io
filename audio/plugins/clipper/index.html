@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Sherbert Clipper | Sherbert Audio</title>
+	<meta name="description" content="A 4x oversampled clipper plugin for catching peaks and adding loudness, with a guaranteed output ceiling.">
+	<meta property="og:type" content="product">
+	<meta property="og:title" content="Sherbert Clipper">
+	<meta property="og:description" content="A 4x oversampled clipper plugin for catching peaks and adding loudness, with a guaranteed output ceiling.">
+	<meta property="og:image" content="https://jdsherbert.github.io/assets/images/branding/bat_logo_2_white.png">
+	<link rel="icon" href="/favicon.png">
+	<link rel="stylesheet" href="/shared/css/base.css">
+	<script src="/shared/js/site.js" defer></script>
+</head>
+
+<body data-brand="audio">
+
+	<div data-include="/audio/components/navbar.html"></div>
+
+	<main class="container">
+
+		<p class="breadcrumb"><a href="/audio/">Sherbert Audio</a> / <a href="/audio/plugins/">Plugins</a> / Clipper</p>
+
+		<div class="product">
+
+			<article class="prose">
+				<h1>Sherbert Clipper</h1>
+				<div class="product-media thumb-tile">Clipper</div>
+
+				<p>A 4x oversampled clipper for catching peaks and adding loudness. Push the <strong>Threshold</strong> down to drive harder into the clipper; the <strong>Ceiling</strong> sets where the loudest peak lands.</p>
+
+				<h2>Controls</h2>
+				<div class="table-wrap"><table>
+					<thead><tr><th>Control</th><th>What it does</th></tr></thead>
+					<tbody>
+						<tr><td><strong>Threshold</strong></td><td>Everything above this is clipped. Lower means more drive and more loudness. The signal is gained back up afterwards, so it doesn't get quieter.</td></tr>
+						<tr><td><strong>Ceiling</strong></td><td>Output level of the loudest peak. Guaranteed: a final safety clip after the oversampling catches any filter overshoot.</td></tr>
+						<tr><td><strong>Soft</strong></td><td>Off: cut peaks flat (cleanest on transients). On: round them off with a smooth knee (warmer, fewer harsh harmonics).</td></tr>
+						<tr><td><strong>GR meter</strong></td><td>How far the loudest peak was clipped. Click to reset the hold.</td></tr>
+					</tbody>
+				</table></div>
+				<p>The oversampling adds a few samples of latency, which the plugin reports so your DAW compensates for it.</p>
+
+				<h2>Install</h2>
+				<p>Copy the plugin into your plugin folder, then rescan in your DAW. Folder paths, the licence key and macOS/Windows security prompts are covered in <a href="/audio/help/">Licensing &amp; install help</a>.</p>
+			</article>
+
+			<aside class="buy-box" data-buy-box="clipper" aria-label="Buy"></aside>
+
+		</div>
+
+	</main>
+
+	<div data-include="/shared/components/footer.html"></div>
+
+	<script src="/audio/js/plugins.js"></script>
+	<script src="/audio/js/store.js"></script>
+
+</body>
+
+</html>

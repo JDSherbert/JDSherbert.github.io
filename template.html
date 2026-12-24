@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<!-- ==========================================================================
+     NEW PAGE TEMPLATE
+     Copy to <section>/<page>/index.html, then:
+       - set <title>, description and og:* tags
+       - JDSherbert pages:  <body>                      + /components/navbar.html
+         Sherbert Audio:    <body data-brand="audio">   + /audio/components/navbar.html
+         Sherbert Engine:   <body data-brand="engine">  + /engine/components/navbar.html
+     ========================================================================== -->
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Page Title | JDSherbert</title>
+	<meta name="description" content="One sentence for search results.">
+	<meta property="og:type" content="website">
+	<meta property="og:title" content="Page Title">
+	<meta property="og:description" content="One sentence for link previews.">
+	<meta property="og:image" content="https://jdsherbert.github.io/assets/images/branding/bat_logo_2_white.png">
+	<link rel="icon" href="/favicon.png">
+	<link rel="stylesheet" href="/shared/css/base.css">
+	<script src="/shared/js/site.js" defer></script>
+</head>
+
+<body>
+
+	<div data-include="/components/navbar.html"></div>
+
+	<main>
+
+		<section class="hero hero-compact">
+			<div class="container">
+				<h1>Page Title</h1>
+				<p class="lead">One-line intro.</p>
+			</div>
+		</section>
+
+		<section class="section">
+			<div class="container">
+				<!-- YOUR CONTENT HERE -->
+			</div>
+		</section>
+
+	</main>
+
+	<div data-include="/shared/components/footer.html"></div>
+
+</body>
+
+</html>

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>EarShield assumes you'll make a mistake | JDSherbert</title>
+	<meta name="description" content="How a hearing safety plugin is put together: what order things happen in, what it leaves out, and why it never waits for anything.">
+	<meta property="og:type" content="article">
+	<meta property="og:title" content="EarShield assumes you'll make a mistake">
+	<meta property="og:description" content="How a hearing safety plugin is put together: what order things happen in, what it leaves out, and why it never waits for anything.">
+	<meta property="og:url" content="https://jdsherbert.github.io/blog/earshield-assumes-youll-make-a-mistake/">
+	<meta property="og:image" content="https://jdsherbert.github.io/assets/images/branding/bat_logo_2_white.png">
+	<link rel="canonical" href="https://jdsherbert.github.io/blog/earshield-assumes-youll-make-a-mistake/">
+	<link rel="alternate" type="application/rss+xml" title="JDSherbert's blog" href="/blog/feed.xml">
+	<link rel="icon" href="/favicon.png">
+	<link rel="stylesheet" href="/shared/css/base.css">
+	<script src="/shared/js/site.js" defer></script>
+</head>
+
+<body data-brand="audio">
+
+	<div data-include="/audio/components/navbar.html"></div>
+
+	<main class="container post">
+
+		<p class="breadcrumb"><a href="/blog/">Blog</a> / <a href="/blog/#audio">Sherbert Audio</a></p>
+
+		<article class="prose">
+			<time class="faint" datetime="2026-12-24">24 December 2026</time>
+			<h1>EarShield assumes you'll make a mistake</h1>
+			<p class="lead">How a hearing safety plugin is put together: what order things happen in, what it leaves out, and why it never waits for anything.</p>
+
+<p>Anyone who works on audio with headphones on is one wrong cable, one runaway feedback loop or one typo in a gain value away from a very loud noise. By the time you've reached for the volume, it's already happened.</p>
+<p><a href="/audio/plugins/earshield/">Sherbert EarShield</a> is a plugin for that moment. It's built on one idea: <strong>safety should never depend on your reaction time.</strong> This is how it works inside.</p>
+
+<h2>Three layers, in order</h2>
+<p>Each block of audio goes through the same steps, and the order is most of the design:</p>
+<pre><code>ApplyInputGain(buffer);
+
+ApplyLoudnessCorrection(buffer);
+HandleJumpDetection(buffer);
+ApplySafetyGain(buffer);
+
+ApplyHardLimiter(buffer);</code></pre>
+<p><strong>First, steer.</strong> It measures how loud the block is and nudges the gain towards your target, by 12 dB at most in either direction, smoothed so you don't hear it working. This handles the ordinary case: a track that's a bit hot, or a bit quiet.</p>
+<p><strong>Then, flinch.</strong> If the level leaps by more than 12 dB from one block to the next, something's wrong. The gain drops by about 14 dB at once, holds for a tenth of a second, then eases back.</p>
+<p><strong>Last, refuse.</strong> A hard ceiling. Whatever happened earlier, no sample leaves louder than this.</p>
+<p>Steering comes before flinching so that a jump is judged on the level you'd actually have heard. The ceiling comes last because nothing should get a chance to turn the sound up after it.</p>
+
+<h2>Down is instant, up is slow</h2>
+<p>Changing gain suddenly makes a click, so audio code nearly always glides between values. EarShield does too, with one exception:</p>
+<pre><code>// Clamping down is instant (this is ear protection); recovering ramps
+// across the block so it doesn't step
+const float startGain = safetyGain &lt; appliedSafetyGain ? safetyGain : appliedSafetyGain;
+buffer.applyGainRamp(0, numSamples, startGain, safetyGain);</code></pre>
+<p>When it's protecting you, it doesn't glide. A small click is a fair price for not getting the big one.</p>
+
+<h2>What it leaves out</h2>
+<ul>
+<li><strong>No lookahead.</strong> Many limiters delay the audio slightly so they can see peaks coming. That sounds smoother, but it adds latency, and this is meant to sit on your output while you play and record.</li>
+<li><strong>No full LUFS meter.</strong> Real LUFS filters the sound and averages it over time. EarShield uses a plain RMS level. It's less exact, and quick and predictable.</li>
+<li><strong>No multiband processing.</strong> More bands would mean more to go wrong, in the one plugin that mustn't.</li>
+</ul>
+
+<h2>Never keep the audio waiting</h2>
+<p>A plugin gets a few milliseconds to deal with each block. Miss the deadline and the sound breaks up. So the processing never does anything that might take an unknown amount of time: no allocating memory, and no waiting for a lock. The meters on screen get their numbers through atomics, which the audio side can write without ever waiting for the window to catch up.</p>
+<p>The same input always gives the same output, too. For most plugins that's nice to have. For one whose whole job is being trusted, it's the point.</p>
+<p>EarShield is on <a href="https://jdsherbert.itch.io/sherbert-earshield" target="_blank" rel="noopener">itch.io</a> for Windows, macOS and Linux.</p>
+
+		</article>
+
+		<nav class="post-end" aria-label="More posts">
+			<a href="/blog/">← All posts</a>
+			<a href="/blog/why-my-worlds-looked-flat/">Read next: Why my worlds looked flat →</a>
+		</nav>
+
+	</main>
+
+	<div data-include="/shared/components/footer.html"></div>
+
+</body>
+
+</html>

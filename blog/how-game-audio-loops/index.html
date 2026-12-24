@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Where a loop point actually lives | JDSherbert</title>
+	<meta name="description" content="Why a track that loops perfectly in your DAW clicks, gaps or restarts from the intro in a game, and how to write loop points that work.">
+	<meta property="og:type" content="article">
+	<meta property="og:title" content="Where a loop point actually lives">
+	<meta property="og:description" content="Why a track that loops perfectly in your DAW clicks, gaps or restarts from the intro in a game, and how to write loop points that work.">
+	<meta property="og:url" content="https://jdsherbert.github.io/blog/how-game-audio-loops/">
+	<meta property="og:image" content="https://jdsherbert.github.io/assets/images/branding/bat_logo_2_white.png">
+	<link rel="canonical" href="https://jdsherbert.github.io/blog/how-game-audio-loops/">
+	<link rel="alternate" type="application/rss+xml" title="JDSherbert's blog" href="/blog/feed.xml">
+	<link rel="icon" href="/favicon.png">
+	<link rel="stylesheet" href="/shared/css/base.css">
+	<script src="/shared/js/site.js" defer></script>
+</head>
+
+<body data-brand="audio">
+
+	<div data-include="/audio/components/navbar.html"></div>
+
+	<main class="container post">
+
+		<p class="breadcrumb"><a href="/blog/">Blog</a> / <a href="/blog/#audio">Sherbert Audio</a></p>
+
+		<article class="prose">
+			<time class="faint" datetime="2026-12-24">24 December 2026</time>
+			<h1>Where a loop point actually lives</h1>
+			<p class="lead">Why a track that loops perfectly in your DAW clicks, gaps or restarts from the intro in a game, and how to write loop points that work.</p>
+
+<p>You've written a battle theme. It has an eight-bar intro, then a section that should repeat for as long as the fight lasts. In your DAW it's perfect. In the game it plays to the end, stops for a moment, and starts again from the intro.</p>
+<p>The music isn't the problem. The game just doesn't know where the loop is, and nobody told it.</p>
+
+<h2>Two numbers</h2>
+<p>A loop is two positions: where to jump back <em>to</em>, and where to jump back <em>from</em>. They're counted in samples, not seconds. At 44,100 samples a second, a position rounded to the nearest millisecond can be off by 22 samples, which is enough to turn a clean join into a click.</p>
+<p>Where those numbers are kept depends on the kind of file.</p>
+
+<h3>WAV: the <code>smpl</code> chunk</h3>
+<p>A WAV file is a list of labelled chunks. <code>fmt</code> describes the audio and <code>data</code> holds it. An optional one called <code>smpl</code>, meant for hardware samplers, can hold loops: a start, an end, and how many times to repeat, where 0 means forever.</p>
+<p>One thing to watch: the end is the <em>last sample that plays</em>, not the first one after it. Mix those up and your loop is one sample too long.</p>
+
+<h3>Ogg Vorbis: comments</h3>
+<p>Ogg has no field for loops, so people put them in the comments, next to the artist and title. A comment is only text, so there's no standard, just habits. RPG Maker's is the best known:</p>
+<pre><code>LOOPSTART=352800
+LOOPLENGTH=2822400</code></pre>
+<p>That's a start and a <strong>length</strong>. Other tools write <code>LOOPEND</code> instead. RPG Maker ignores that one, and with no length to go on, it repeats the whole file, intro and all. If you know the end, the length is the end minus the start.</p>
+
+<h3>MP3: avoid it</h3>
+<p>MP3 stores sound in fixed-size blocks and adds a little silence at the start and end to fill them. That silence is the gap you hear. It can be worked around, but a WAV or Ogg doesn't need you to.</p>
+
+<h2>Making the join disappear</h2>
+<p>Loop points only say where to jump. Whether you hear it depends on the audio at each side.</p>
+<ul>
+<li><strong>Let the tail carry over.</strong> At the end of the loop, reverb and cymbals are still ringing. At the start of it, they aren't. Render the section twice in a row and loop the second pass, so its start already has the tail of the first one in it.</li>
+<li><strong>Match the waveform.</strong> If the level jumps between the last sample and the first, you'll hear a click. Pick two points where the wave is at the same height and heading the same way.</li>
+<li><strong>Set the loop last.</strong> Loop points are sample positions. Convert the file from 48,000 to 44,100 afterwards, and every one of them is wrong.</li>
+<li><strong>Listen to the join, not the track.</strong> Start playback a second before the end and go round it a few times.</li>
+</ul>
+
+<h2>Doing it without a hex editor</h2>
+<p>I got tired of hunting for sample positions in one program and typing them into another, so I made <a href="https://jdsherbert.github.io/LoopKnife/" target="_blank" rel="noopener">LoopKnife</a>. Drop in a WAV or Ogg, drag two markers, listen to the join, and export. It runs in your browser and your audio never leaves your computer.</p>
+<p>It shows both markers in samples, so if your engine wants a length, it's one subtraction away. Whatever you use, check what your engine reads before tagging forty tracks.</p>
+
+		</article>
+
+		<nav class="post-end" aria-label="More posts">
+			<a href="/blog/">← All posts</a>
+			<a href="/blog/the-compiler-deleted-a-minus-sign/">Read next: The compiler deleted a minus sign →</a>
+		</nav>
+
+	</main>
+
+	<div data-include="/shared/components/footer.html"></div>
+
+</body>
+
+</html>
